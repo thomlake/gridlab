@@ -1,0 +1,90 @@
+name: switch_door_patrol
+version: "1"
+seed: 7
+turn_limit: 50
+conflict_policy: all_fail
+interact_policy: current_then_facing
+
+# The agent (@) must reach the goal tile behind a closed door (D). Stepping onto
+# the switch (s) opens the door. A patrol enemy (E) moves on a hidden period and
+# reverses when blocked. The period/offset are privileged state.
+map:
+  legend:
+    "#": {terrain: wall}
+    ".": {terrain: floor}
+  layout:
+    - "########"
+    - "#@.s.D.#"
+    - "#......#"
+    - "#E.....#"
+    - "########"
+
+entities:
+  templates:
+    player:
+      tags: [player]
+      glyph: "@"
+      components:
+        Blocking: {enabled: true}
+        Direction: {value: east}
+    switch:
+      tags: [switch, blue_switch]
+      glyph: s
+      components:
+        ToggleState: {active: false}
+    door:
+      tags: [door, blue_door]
+      glyph: D
+      components:
+        Blocking: {enabled: true}
+    patrol_enemy:
+      tags: [enemy, patrol, actor]
+      glyph: E
+      components:
+        Blocking: {enabled: true}
+        Direction: {value: east}
+        PeriodicActor: {period: 2, offset: 0}
+  placements:
+    "@": player
+    s: switch
+    D: door
+    E: patrol_enemy
+
+observation:
+  mode: full
+  include_public_events: true
+
+rules:
+  - id: blue_switch_opens_blue_door
+    trigger: {event: entity_entered_cell}
+    conditions:
+      - {name: subject_has_tag, params: {tag: player}}
+      - {name: cell_contains, params: {tag: blue_switch}}
+    effects:
+      - name: set_component_field
+        params: {selector: {tag: blue_switch}, component: ToggleState, field: active, value: true}
+      - name: set_component_field
+        params: {selector: {tag: blue_door}, component: Blocking, field: enabled, value: false}
+
+  - id: patrol_propose_move
+    trigger: {stage: collect_autonomous_intents}
+    conditions:
+      - {name: subject_has_component, params: {component: PeriodicActor}}
+      - {name: turn_matches_period}
+    effects:
+      - {name: propose_move_in_direction}
+
+  - id: patrol_reverse_when_blocked
+    trigger: {event: movement_blocked}
+    conditions:
+      - {name: subject_has_tag, params: {tag: patrol}}
+    effects:
+      - {name: reverse_direction}
+
+goal:
+  type: agent_at_position
+  params: {position: {row: 1, col: 6}}
+
+reward:
+  success_reward: 1.0
+  step_cost: 0.0
