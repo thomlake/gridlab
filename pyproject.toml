@@ -3,17 +3,11 @@ name = "gridlab"
 version = "0.1.0"
 description = "Causal inference in text-based grid games"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = [
-    "pydantic>=2",
-    "pyyaml>=6",
-]
+requires-python = ">=3.11"
+dependencies = []
 
 [project.optional-dependencies]
-dev = [
-    "pytest>=8",
-    "hypothesis>=6",
-]
+dev = []
 
 [build-system]
 requires = ["hatchling"]
@@ -26,7 +20,4 @@ packages = ["src/gridlab"]
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = [
-    "hypothesis>=6",
-    "pytest>=8",
-]
+dev = []
