@@ -1,0 +1,25 @@
+# A reusable emoji theme, independent of any level. Apply to any level with:
+#   from gridlab.themes import load_theme
+#   render_ascii(obs, theme=load_theme("emoji"))
+#
+# Note: emoji are typically double-width, so the fixed-width grid will not align
+# as cleanly as single-char ASCII. This file mainly demonstrates the theme format
+# and the level-independent "re-skin without touching the level" workflow.
+kinds:
+  player: "🧑"
+  block: "📦"
+  # A kind's glyph can branch on observed component state (partial override:
+  # a variant only changes the fields it names). Requires the observer to
+  # expose the field (here Door.open), else the base glyph stands.
+  door:
+    char: "🚪"
+    color: red
+    states:
+      - when: {Door: {open: true}}
+        char: "🔓"
+  key: "🔑"
+  spikes: "🌵"
+  patrol: "👾"
+terrain:
+  wall: "⬛"
+  floor: "·"

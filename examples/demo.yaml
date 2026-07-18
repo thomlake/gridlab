@@ -1,0 +1,45 @@
+# The examples/demo.py level, authored as YAML. Load with:
+#   from gridlab.config import load_game
+#   loaded = load_game("examples/demo.yaml")   # -> LoadedGame(game, observer)
+#   game, observer = loaded.game, loaded.observer
+#
+# Layout (6x3), player '@' top-left:
+#   @ b . D . E   row 0   b=block  D=locked door  E=exit
+#   k . . . . .   row 1   k=red key
+#   . . x . P .   row 2   x=spikes  P=patrol (moves west)
+
+size: [6, 3]
+
+# Grid symbols use the built-in default legend (@ player, b block, D door,
+# k key, x spikes, P patrol, # wall, E exit marker). We only tweak the recipes
+# that need level-specific data.
+recipes:
+  player:
+    components:
+      CanPush: {allowed_classes: [normal]}
+      Keyring: {}
+      Health: {current: 3, maximum: 3}
+  door:
+    components:
+      Door: {key_type: red}
+  key:
+    components:
+      Key: {key_type: red}
+
+grid: |
+  @b.D.E
+  k.....
+  ..x.P.
+
+mechanics: [PushMechanic, KeyDoorMechanic, HazardMechanic, PatrolMechanic]
+
+goal:
+  CompositeGoal:
+    - ReachExitGoal: {exit: exit}   # 'exit' resolves to the E marker at (5, 0)
+    - PlayerDeathFail: {}
+
+observer:
+  component_fields:
+    Health: [current]
+    Door: [open]
+    Keyring: [counts]
