@@ -20,4 +20,7 @@ packages = ["src/gridlab"]
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = []
+dev = [
+    "hypothesis>=6.157.0",
+    "pytest>=9.1.1",
+]
