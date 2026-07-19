@@ -7,6 +7,7 @@ from gridlab import (
     DestroyEntity,
     Entity,
     EntityId,
+    Rejection,
     Move,
     Position,
     Transaction,
@@ -24,6 +25,7 @@ def test_relocate_affects_both_tiles():
     state = new_state()
     player = add(state, "p", Position(1, 1), Solid())
     transaction = resolve(state, Move(player, Position(2, 1)), REG)
+    assert not isinstance(transaction, Rejection)
 
     delta = commit(state, transaction)
 
@@ -36,7 +38,7 @@ def test_create_affects_new_tile():
     state = new_state()
     created = EntityId("n")
     transaction = Transaction(
-        (CreateEntity(Entity.of(created, Position(2, 2), Solid())),)
+        (CreateEntity(Entity.create(created, Position(2, 2), Solid())),)
     )
 
     delta = compute_delta(state, transaction)

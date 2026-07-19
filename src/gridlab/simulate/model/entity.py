@@ -23,7 +23,7 @@ class Entity:
     components: dict[type[Component], Component] = field(default_factory=dict)
 
     @staticmethod
-    def of(id: EntityId, *components: Component) -> "Entity":
+    def create(id: EntityId, *components: Component) -> "Entity":
         """Build an entity from a positional list of components.
 
         Raises on a duplicate component type -- silently dropping one would hide

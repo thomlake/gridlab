@@ -48,10 +48,10 @@ _moves = st.lists(st.sampled_from([NORTH, SOUTH, EAST, WEST]), max_size=12)
 
 def _build(spec) -> tuple[State, EntityId]:
     state = State()
-    state.add_entity(Entity.of(WORLD, TurnNumber(0)))
+    state.add_entity(Entity.create(WORLD, TurnNumber(0)))
     player = EntityId("p")
     state.add_entity(
-        Entity.of(
+        Entity.create(
             player,
             Position(0, 0),
             Solid(),
@@ -71,12 +71,12 @@ def _build(spec) -> tuple[State, EntityId]:
         entity_id = EntityId(f"o{index}")
 
         if tag == "wall":
-            state.add_entity(Entity.of(entity_id, Position(x, y), Solid()))
+            state.add_entity(Entity.create(entity_id, Position(x, y), Solid()))
 
         else:
             # Chain-pushing crates carry both, so pushes propagate through them.
             state.add_entity(
-                Entity.of(
+                Entity.create(
                     entity_id, Position(x, y), Solid(), Pushable(), CanPush()
                 )
             )

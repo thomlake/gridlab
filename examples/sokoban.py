@@ -33,7 +33,7 @@ def build_sokoban_demo() -> tuple[Game, EntityId, EntityId]:
     """Build the level and return the game, the player id, and the plate id."""
 
     state = State()
-    state.add_entity(Entity.of(WORLD, TurnNumber(0)))
+    state.add_entity(Entity.create(WORLD, TurnNumber(0)))
 
     player = EntityId("player")
     crate = EntityId("crate")
@@ -41,7 +41,7 @@ def build_sokoban_demo() -> tuple[Game, EntityId, EntityId]:
     goal = EntityId("goal")
 
     state.add_entity(
-        Entity.of(
+        Entity.create(
             player,
             Position(1, 1),
             Solid(),
@@ -51,9 +51,9 @@ def build_sokoban_demo() -> tuple[Game, EntityId, EntityId]:
             Actor(controller=PLAYER, initiative=0),
         )
     )
-    state.add_entity(Entity.of(crate, Position(2, 1), Solid(), Pushable()))
-    state.add_entity(Entity.of(plate, Position(3, 1), PressurePlate(False)))
-    state.add_entity(Entity.of(goal, Position(1, 3), Goal()))
+    state.add_entity(Entity.create(crate, Position(2, 1), Solid(), Pushable()))
+    state.add_entity(Entity.create(plate, Position(3, 1), PressurePlate(False)))
+    state.add_entity(Entity.create(goal, Position(1, 3), Goal()))
 
     engine = default_engine(
         [rule_defeat_without_player(), rule_player_reaches_goal()]

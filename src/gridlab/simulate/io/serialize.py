@@ -111,7 +111,7 @@ def decode_value(registry: TypeRegistry, data: object) -> object:
         entity_id = decode_value(registry, data["id"])
         components = [decode_value(registry, c) for c in data["components"]]
 
-        return Entity.of(entity_id, *components)
+        return Entity.create(entity_id, *components)
 
     cls = registry.type_of(tag)
 

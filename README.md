@@ -56,16 +56,16 @@ from gridlab import (
 from gridlab.render import render
 
 state = State()
-state.add_entity(Entity.of(WORLD, TurnNumber(0)))
+state.add_entity(Entity.create(WORLD, TurnNumber(0)))
 
 player, crate, plate, goal = map(EntityId, ("player", "crate", "plate", "goal"))
-state.add_entity(Entity.of(
+state.add_entity(Entity.create(
     player, Position(1, 1), Solid(), CanPush(), Player(),
     Actor(controller=PLAYER),
 ))
-state.add_entity(Entity.of(crate, Position(2, 1), Solid(), Pushable()))
-state.add_entity(Entity.of(plate, Position(3, 1), PressurePlate(False)))
-state.add_entity(Entity.of(goal, Position(1, 3), Goal()))
+state.add_entity(Entity.create(crate, Position(2, 1), Solid(), Pushable()))
+state.add_entity(Entity.create(plate, Position(3, 1), PressurePlate(False)))
+state.add_entity(Entity.create(goal, Position(1, 3), Goal()))
 
 engine = default_engine([rule_defeat_without_player(), rule_player_reaches_goal()])
 game = Game(state, engine, build_default_controllers())
@@ -144,7 +144,7 @@ mechanics interpret them. Components must be serializable data — no callbacks 
 live references.
 
 ```python
-Entity.of(EntityId("crate"), Position(3, 3), Solid(), Pushable())
+Entity.create(EntityId("crate"), Position(3, 3), Solid(), Pushable())
 ```
 
 **World state** (turn number, move budgets, puzzle phase) lives on a distinguished

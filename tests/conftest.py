@@ -10,7 +10,7 @@ def new_state(with_world: bool = False) -> State:
     state = State()
 
     if with_world:
-        state.add_entity(Entity.of(WORLD, TurnNumber(0)))
+        state.add_entity(Entity.create(WORLD, TurnNumber(0)))
 
     return state
 
@@ -19,7 +19,7 @@ def add(state: State, name: str, *components) -> EntityId:
     """Create and index an entity, returning its id."""
 
     entity_id = EntityId(name)
-    state.add_entity(Entity.of(entity_id, *components))
+    state.add_entity(Entity.create(entity_id, *components))
 
     return entity_id
 

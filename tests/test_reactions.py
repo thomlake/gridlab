@@ -75,7 +75,7 @@ def test_plate_deactivates_on_swap_away():
 def test_plate_activates_on_create():
     state = new_state()
     plate = add(state, "plate", Position(4, 4), PressurePlate(False))
-    created = Entity.of(EntityId("block"), Position(4, 4), Solid())
+    created = Entity.create(EntityId("block"), Position(4, 4), Solid())
 
     run_activation(ENGINE, state, CreateEntity(created))
 
